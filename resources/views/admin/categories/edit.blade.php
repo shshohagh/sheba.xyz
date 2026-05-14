@@ -4,14 +4,14 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="h3">Edit Category</h1>
-        <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-secondary">
+        <a href="{{ route('admin.categories.index') }}" class="btn btn-sheba-outline">
             <i class="bi bi-arrow-left me-1"></i> Back
         </a>
     </div>
 
-    <div class="card border-0 shadow-sm">
+    <div class="card border-0 shadow-sm animate-fade-up">
         <div class="card-body">
-            <form action="{{ route('admin.categories.update', $category->id) }}" method="POST">
+            <form action="{{ route('admin.categories.update', $category->id) }}" method="POST" class="form-sheba">
                 @csrf
                 @method('PUT')
 
@@ -50,7 +50,7 @@
                     @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-sheba">
                     <i class="bi bi-save me-1"></i> Update Category
                 </button>
             </form>

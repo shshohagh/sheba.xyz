@@ -4,14 +4,14 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="h3">Edit Service</h1>
-        <a href="{{ route('admin.services.index') }}" class="btn btn-outline-secondary">
+        <a href="{{ route('admin.services.index') }}" class="btn btn-sheba-outline">
             <i class="bi bi-arrow-left me-1"></i> Back
         </a>
     </div>
 
-    <div class="card border-0 shadow-sm">
+    <div class="card border-0 shadow-sm animate-fade-up">
         <div class="card-body">
-            <form action="{{ route('admin.services.update', $service->id) }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('admin.services.update', $service->id) }}" method="POST" enctype="multipart/form-data" class="form-sheba">
                 @csrf
                 @method('PUT')
 
@@ -59,7 +59,7 @@
                     <label for="image" class="form-label">Image</label>
                     @if ($service->image)
                         <div class="mb-2">
-                            <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->name }}" class="img-thumbnail" style="max-height: 150px;">
+                            <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->name }}" class="img-thumbnail rounded" style="max-height: 150px;">
                         </div>
                     @endif
                     <input type="file" name="image" id="image" class="form-control @error('image') is-invalid @enderror">
@@ -97,7 +97,7 @@
                     @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-sheba">
                     <i class="bi bi-save me-1"></i> Update Service
                 </button>
             </form>

@@ -3,59 +3,43 @@
 
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3">Admin Dashboard</h1>
+        <h1 class="h3">Dashboard</h1>
     </div>
 
     <div class="row g-4 mb-4">
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
+            <div class="card stat-card text-bg-primary animate-fade-up delay-1">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-muted mb-1">Total Categories</h6>
-                            <h2 class="mb-0">{{ $categoriesCount }}</h2>
-                        </div>
-                        <i class="bi bi-tags fs-1 text-primary opacity-25"></i>
-                    </div>
+                    <div class="stat-value">{{ $categoriesCount }}</div>
+                    <div class="stat-label">Total Categories</div>
+                    <i class="bi bi-tags stat-icon"></i>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
+            <div class="card stat-card text-bg-success animate-fade-up delay-2">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-muted mb-1">Total Services</h6>
-                            <h2 class="mb-0">{{ $servicesCount }}</h2>
-                        </div>
-                        <i class="bi bi-box-seam fs-1 text-success opacity-25"></i>
-                    </div>
+                    <div class="stat-value">{{ $servicesCount }}</div>
+                    <div class="stat-label">Total Services</div>
+                    <i class="bi bi-box-seam stat-icon"></i>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
+            <div class="card stat-card text-bg-info animate-fade-up delay-3">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-muted mb-1">Total Bookings</h6>
-                            <h2 class="mb-0">{{ $bookingsCount }}</h2>
-                        </div>
-                        <i class="bi bi-calendar-check fs-1 text-info opacity-25"></i>
-                    </div>
+                    <div class="stat-value">{{ $bookingsCount }}</div>
+                    <div class="stat-label">Total Bookings</div>
+                    <i class="bi bi-calendar-check stat-icon"></i>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
+            <div class="card stat-card text-bg-warning animate-fade-up delay-4">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-muted mb-1">Pending Bookings</h6>
-                            <h2 class="mb-0">{{ $pendingBookingsCount }}</h2>
-                        </div>
-                        <i class="bi bi-clock fs-1 text-warning opacity-25"></i>
-                    </div>
+                    <div class="stat-value">{{ $pendingBookingsCount }}</div>
+                    <div class="stat-label">Pending Bookings</div>
+                    <i class="bi bi-clock stat-icon"></i>
                 </div>
             </div>
         </div>
@@ -64,8 +48,8 @@
     <div class="row g-4">
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white py-3">
-                    <h5 class="card-title mb-0"><i class="bi bi-clock-history me-2"></i>Recent Bookings</h5>
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h5 class="card-title mb-0"><i class="bi bi-clock-history me-2 text-sheba-primary"></i>Recent Bookings</h5>
                 </div>
                 <div class="card-body p-0">
                     @php
@@ -73,8 +57,8 @@
                     @endphp
                     @if ($recentBookings->count())
                         <div class="table-responsive">
-                            <table class="table table-hover mb-0">
-                                <thead class="table-light">
+                            <table class="table table-sheba mb-0">
+                                <thead>
                                     <tr>
                                         <th>#</th>
                                         <th>Customer</th>
@@ -91,7 +75,7 @@
                                             <td>{{ $booking->service->name }}</td>
                                             <td>{{ $booking->scheduled_date ? $booking->scheduled_date->format('M d, Y') : 'N/A' }}</td>
                                             <td>
-                                                <span class="badge bg-{{ $booking->status === 'completed' ? 'success' : ($booking->status === 'cancelled' ? 'danger' : ($booking->status === 'pending' ? 'warning' : 'info')) }}">
+                                                <span class="badge-status {{ $booking->status }}">
                                                     {{ str_replace('_', ' ', ucfirst($booking->status)) }}
                                                 </span>
                                             </td>
@@ -101,9 +85,10 @@
                             </table>
                         </div>
                     @else
-                        <div class="text-center py-5 text-muted">
-                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-                            <span>No bookings yet.</span>
+                        <div class="empty-state">
+                            <i class="bi bi-inbox"></i>
+                            <h5>No bookings yet</h5>
+                            <p>Bookings will appear here once customers start placing orders.</p>
                         </div>
                     @endif
                 </div>
@@ -111,24 +96,24 @@
         </div>
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white py-3">
-                    <h5 class="card-title mb-0"><i class="bi bi-link-45deg me-2"></i>Quick Links</h5>
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h5 class="card-title mb-0"><i class="bi bi-link-45deg me-2 text-sheba-primary"></i>Quick Links</h5>
                 </div>
                 <div class="list-group list-group-flush">
-                    <a href="{{ route('admin.categories.index') }}" class="list-group-item list-group-item-action d-flex align-items-center">
-                        <i class="bi bi-tags me-3 fs-5"></i> Manage Categories
+                    <a href="{{ route('admin.categories.index') }}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
+                        <i class="bi bi-tags me-3 fs-5 text-primary"></i> Manage Categories
                     </a>
-                    <a href="{{ route('admin.services.index') }}" class="list-group-item list-group-item-action d-flex align-items-center">
-                        <i class="bi bi-box-seam me-3 fs-5"></i> Manage Services
+                    <a href="{{ route('admin.services.index') }}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
+                        <i class="bi bi-box-seam me-3 fs-5 text-success"></i> Manage Services
                     </a>
-                    <a href="{{ route('admin.bookings.index') }}" class="list-group-item list-group-item-action d-flex align-items-center">
-                        <i class="bi bi-calendar-check me-3 fs-5"></i> Manage Bookings
+                    <a href="{{ route('admin.bookings.index') }}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
+                        <i class="bi bi-calendar-check me-3 fs-5 text-info"></i> Manage Bookings
                     </a>
-                    <a href="{{ route('admin.services.create') }}" class="list-group-item list-group-item-action d-flex align-items-center">
-                        <i class="bi bi-plus-circle me-3 fs-5"></i> Add New Service
+                    <a href="{{ route('admin.services.create') }}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
+                        <i class="bi bi-plus-circle me-3 fs-5 text-sheba-primary"></i> Add New Service
                     </a>
-                    <a href="{{ route('admin.categories.create') }}" class="list-group-item list-group-item-action d-flex align-items-center">
-                        <i class="bi bi-plus-circle me-3 fs-5"></i> Add New Category
+                    <a href="{{ route('admin.categories.create') }}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
+                        <i class="bi bi-plus-circle me-3 fs-5 text-sheba-primary"></i> Add New Category
                     </a>
                 </div>
             </div>
